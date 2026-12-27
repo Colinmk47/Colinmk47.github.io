@@ -1,5 +1,4 @@
-# Stellt die App bei jeder Änderung auf https://365log.web.app online.
-# Braucht das Secret FIREBASE_KEY (Dienstkonto-Schlüssel aus der Firebase-Konsole). Ohne Secret passiert nichts.
+# Stellt die App bei jeder Änderung auf Firebase Hosting online. Anmeldung ohne Schlüssel, eingerichtet mit tools/setup.sh.
 name: Firebase Hosting
 on:
   push:
@@ -7,30 +6,33 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  id-token: write
 concurrency:
   group: hosting
+env:
+  PROJECT: gym-tagebuch-7f063
+  SITE: 365log
+  BEREIT: 'nein' # auf 'ja' setzen, sobald tools/setup.sh gelaufen ist
+  CI: 'true'
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      PROJECT: gym-tagebuch-7f063
-      SITE: 365log
-      CI: 'true'
     steps:
       - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        if: env.BEREIT == 'ja'
+        with:
+          project_id: gym-tagebuch-7f063
+          workload_identity_provider: projects/936027586314/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-hosting@gym-tagebuch-7f063.iam.gserviceaccount.com
       - uses: actions/setup-node@v4
+        if: env.BEREIT == 'ja'
         with:
           node-version: 22
       - name: Hochladen
-        env:
-          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        if: env.BEREIT == 'ja'
         run: |
-          if [ -z "$FIREBASE_KEY" ]; then echo "::notice::FIREBASE_KEY fehlt, nichts hochgeladen."; exit 0; fi
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
-          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
-          (umask 077; printf '%s' "$FIREBASE_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS")
-          unset FIREBASE_KEY
           npm i -g firebase-tools@14 --no-audit --no-fund --silent
           if ! firebase hosting:sites:get "$SITE" --project "$PROJECT" > /dev/null 2>&1; then
             firebase hosting:sites:create "$SITE" --project "$PROJECT" --non-interactive

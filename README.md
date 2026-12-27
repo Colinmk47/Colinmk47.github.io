@@ -19,4 +19,4 @@ Lokal starten: `python3 -m http.server`.
 
 ## Online stellen
 
-Jede Änderung auf `main` geht per GitHub Action (`.github/workflows/hosting.yml`) auf Firebase Hosting. Nötig ist dafür das Repository-Secret `FIREBASE_KEY`.
+Jede Änderung auf `main` geht per GitHub Action (`.github/workflows/hosting.yml`) auf Firebase Hosting. Die Erlaubnis dafür richtet `tools/setup.sh` einmalig in der Google Cloud Shell ein, ohne Schlüssel.
