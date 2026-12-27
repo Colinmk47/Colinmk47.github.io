@@ -8,3 +8,6 @@ window.GYM_FIREBASE = {
   messagingSenderId: '936027586314',
   appId: '1:936027586314:web:976875133c3127c89544f3'
 };
+
+// Prüfwert des Einladungscodes für neue Konten (PBKDF2, der Code selbst steht hier nicht). '' = jeder darf sich registrieren.
+window.GYM_INVITE = 'f66259b9f294966d29152add33be74d8f26f24e67fd403b0cbae1f39f93abf2a';
