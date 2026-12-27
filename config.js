@@ -13,4 +13,4 @@ window.GYM_FIREBASE = {
 window.GYM_INVITE = 'f66259b9f294966d29152add33be74d8f26f24e67fd403b0cbae1f39f93abf2a';
 
 // Neue Adresse, z. B. '365log.web.app'. Zeigt auf der alten github.io-Adresse einen Umzugshinweis. '' = kein Hinweis.
-window.GYM_MOVED = '';
+window.GYM_MOVED = '365log.web.app';
