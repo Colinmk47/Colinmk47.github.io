@@ -1,0 +1,38 @@
+# Stellt die App bei jeder Änderung auf https://365log.web.app online.
+# Braucht das Secret FIREBASE_KEY (Dienstkonto-Schlüssel aus der Firebase-Konsole). Ohne Secret passiert nichts.
+name: Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosting
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT: gym-tagebuch-7f063
+      SITE: 365log
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hochladen
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: |
+          if [ -z "$FIREBASE_KEY" ]; then echo "::notice::FIREBASE_KEY fehlt, nichts hochgeladen."; exit 0; fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          (umask 077; printf '%s' "$FIREBASE_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS")
+          unset FIREBASE_KEY
+          npm i -g firebase-tools@14 --no-audit --no-fund --silent
+          if ! firebase hosting:sites:get "$SITE" --project "$PROJECT" > /dev/null 2>&1; then
+            firebase hosting:sites:create "$SITE" --project "$PROJECT" --non-interactive
+          fi
+          firebase deploy --only hosting --project "$PROJECT" --non-interactive

@@ -16,3 +16,7 @@ Installieren am iPhone: Seite in Safari öffnen, **Teilen**, **Zum Home-Bildschi
     npx esbuild tools/firebase-src.js --bundle --minify --format=esm --target=safari16 --legal-comments=none --outfile=firebase.js
 
 Lokal starten: `python3 -m http.server`.
+
+## Online stellen
+
+Jede Änderung auf `main` geht per GitHub Action (`.github/workflows/hosting.yml`) auf Firebase Hosting. Nötig ist dafür das Repository-Secret `FIREBASE_KEY`.
