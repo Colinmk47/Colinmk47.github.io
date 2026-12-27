@@ -12,7 +12,7 @@ concurrency:
 env:
   PROJECT: gym-tagebuch-7f063
   SITE: 365log
-  BEREIT: 'nein' # auf 'ja' setzen, sobald tools/setup.sh gelaufen ist
+  BEREIT: 'ja' # erst nach tools/setup.sh einschalten
   CI: 'true'
 jobs:
   deploy:
