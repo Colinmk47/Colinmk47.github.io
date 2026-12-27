@@ -1,4 +1,4 @@
-# Mein Gym-Tagebuch
+# 365 Log
 
 Trainingstagebuch als Web-App für den Home-Bildschirm. Läuft auch ohne Internet.
 
